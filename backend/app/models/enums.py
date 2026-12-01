@@ -1,0 +1,52 @@
+from enum import Enum
+
+
+class UserRole(str, Enum):
+    EMPLOYEE = "EMPLOYEE"
+    MANAGER = "MANAGER"
+    HR_ADMIN = "HR_ADMIN"
+    SUPER_ADMIN = "SUPER_ADMIN"
+
+
+class EmploymentStatus(str, Enum):
+    ACTIVE = "ACTIVE"
+    ON_LEAVE = "ON_LEAVE"
+    INACTIVE = "INACTIVE"
+    TERMINATED = "TERMINATED"
+
+
+class LeaveStatus(str, Enum):
+    PENDING = "PENDING"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+    CANCELLED = "CANCELLED"
+
+
+class DayPortion(str, Enum):
+    FULL = "FULL"
+    FIRST_HALF = "FIRST_HALF"
+    SECOND_HALF = "SECOND_HALF"
+
+
+class ApprovalDecision(str, Enum):
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+
+
+class BalanceTransactionType(str, Enum):
+    ALLOCATION = "ALLOCATION"
+    CARRY_FORWARD = "CARRY_FORWARD"
+    ADJUSTMENT = "ADJUSTMENT"
+    RESERVE = "RESERVE"
+    RELEASE_RESERVE = "RELEASE_RESERVE"
+    DEDUCT = "DEDUCT"
+    REVERSAL = "REVERSAL"
+
+
+class NotificationType(str, Enum):
+    LEAVE_SUBMITTED = "LEAVE_SUBMITTED"
+    LEAVE_APPROVED = "LEAVE_APPROVED"
+    LEAVE_REJECTED = "LEAVE_REJECTED"
+    LEAVE_CANCELLED = "LEAVE_CANCELLED"
+    ANNOUNCEMENT = "ANNOUNCEMENT"
+    SYSTEM = "SYSTEM"
