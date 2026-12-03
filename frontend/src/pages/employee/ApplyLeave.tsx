@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { apiClient } from '@/api/client'
 import type { ApiResponse } from '@/types'
+import { extractErrorMessage } from '@/lib/utils'
 import { useToast } from '@/context/ToastContext'
 
 interface LeaveType {
@@ -106,19 +107,17 @@ const ApplyLeave: React.FC = () => {
       const formData = new FormData()
       Object.entries(form).forEach(([k, v]) => formData.append(k, v))
       if (attachment) formData.append('attachment', attachment)
-      const res = await apiClient.post<ApiResponse<unknown>>('/leaves', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      })
+      const res = await apiClient.post<ApiResponse<unknown>>('/leaves', formData)
       return res.data
     },
     onSuccess: () => {
       showToast('Leave application submitted successfully', 'success')
       queryClient.invalidateQueries({ queryKey: ['leaves'] })
       queryClient.invalidateQueries({ queryKey: ['balances'] })
-      navigate('/employee/my-requests')
+      navigate('/employee/requests')
     },
-    onError: (err: any) => {
-      showToast(err?.response?.data?.message ?? 'Failed to submit leave application', 'error')
+    onError: (err: unknown) => {
+      showToast(extractErrorMessage(err, 'Failed to submit leave application'), 'error')
     },
   })
 
